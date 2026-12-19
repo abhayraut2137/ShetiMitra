@@ -1,0 +1,255 @@
+.farmer-dashboard {
+    min-height: 100vh;
+    background: #f4f8f2;
+}
+
+.dashboard-navbar {
+    height: 75px;
+    padding: 0 7%;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e5eee4;
+}
+
+.dashboard-brand {
+    font-size: 25px;
+    font-weight: 800;
+    color: #255e32;
+}
+
+.dashboard-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: #526253;
+}
+
+.dashboard-nav-right button {
+    padding: 10px 18px;
+    border: 1px solid #398448;
+    border-radius: 7px;
+    color: #398448;
+    background: white;
+    font-weight: 600;
+}
+
+.dashboard-content {
+    max-width: 1200px;
+    margin: auto;
+    padding: 55px 25px;
+}
+
+.dashboard-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.dashboard-badge {
+    color: #398448;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.dashboard-heading h1 {
+    margin: 12px 0;
+    color: #193e28;
+    font-size: 34px;
+}
+
+.dashboard-heading p,
+.my-jobs-heading p {
+    color: #758075;
+}
+
+.create-job-btn {
+    padding: 14px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #398448;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin: 40px 0 55px;
+}
+
+.stat-card {
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: white;
+    border: 1px solid #e7eee6;
+    border-radius: 13px;
+}
+
+.stat-card > span {
+    font-size: 35px;
+}
+
+.stat-card h2 {
+    color: #255e32;
+    font-size: 27px;
+}
+
+.stat-card p {
+    margin-top: 5px;
+    color: #758075;
+    font-size: 14px;
+}
+
+.my-jobs-heading {
+    margin-bottom: 25px;
+}
+
+.my-jobs-heading h2 {
+    color: #193e28;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.empty-jobs {
+    padding: 55px 20px;
+    background: white;
+    border: 1px solid #e7eee6;
+    border-radius: 13px;
+    text-align: center;
+}
+
+.empty-jobs > div {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.empty-jobs h3 {
+    color: #255e32;
+    margin-bottom: 10px;
+}
+
+.empty-jobs p {
+    color: #758075;
+    margin-bottom: 22px;
+}
+
+.jobs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.job-card {
+    padding: 25px;
+    background: white;
+    border: 1px solid #e7eee6;
+    border-radius: 13px;
+}
+
+.job-card-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+}
+
+.job-card-top h3 {
+    color: #254a30;
+}
+
+.job-status {
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    text-transform: capitalize;
+    font-weight: 700;
+}
+
+.job-status.open {
+    background: #e3f5e5;
+    color: #26743a;
+}
+
+.job-status.closed {
+    background: #ffe9e9;
+    color: #b42318;
+}
+
+.job-location {
+    margin: 15px 0;
+    color: #758075;
+    font-size: 14px;
+}
+
+.job-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+    margin: 20px 0;
+    color: #536257;
+    font-size: 14px;
+}
+
+.view-job-btn {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #398448;
+    border-radius: 7px;
+    background: white;
+    color: #398448;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.dashboard-message {
+    margin: 25px 0;
+    color: #536257;
+}
+
+.dashboard-message button {
+    margin-left: 15px;
+    padding: 10px 18px;
+    background: #398448;
+    color: white;
+    border: none;
+    border-radius: 7px;
+}
+
+.dashboard-error {
+    color: #b42318;
+    padding: 15px;
+    background: #ffe9e9;
+    border-radius: 8px;
+}
+
+@media (max-width: 750px) {
+    .dashboard-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .jobs-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-nav-right {
+        gap: 10px;
+        font-size: 13px;
+    }
+
+    .dashboard-content {
+        padding: 35px 18px;
+    }
+}

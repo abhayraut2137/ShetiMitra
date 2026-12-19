@@ -1,0 +1,103 @@
+.edit-job-container {
+    min-height: 100vh;
+    padding: 40px 20px;
+    background: #f3f7f0;
+}
+
+.edit-job-card {
+    max-width: 650px;
+    margin: auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.edit-job-card h1 {
+    color: #294b32;
+    margin-bottom: 8px;
+}
+
+.edit-job-card p {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.edit-job-card form {
+    display: flex;
+    flex-direction: column;
+}
+
+.edit-job-card label {
+    margin: 14px 0 7px;
+    font-weight: 600;
+    color: #344b38;
+}
+
+.edit-job-card input,
+.edit-job-card textarea {
+    padding: 12px;
+    border: 1px solid #d5dfd2;
+    border-radius: 7px;
+    outline: none;
+}
+
+.edit-job-card input:focus,
+.edit-job-card textarea:focus {
+    border-color: #58845f;
+}
+
+.edit-job-card textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.edit-job-card h3 {
+    margin-top: 25px;
+    color: #294b32;
+}
+
+.edit-job-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.edit-job-buttons button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    background: #47794f;
+    color: white;
+    font-weight: 600;
+}
+
+.edit-job-buttons button:hover {
+    background: #345e3c;
+}
+
+.edit-job-buttons .cancel-edit-button {
+    background: #777;
+}
+
+.edit-job-buttons .cancel-edit-button:hover {
+    background: #555;
+}
+
+.edit-job-error {
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 7px;
+    background: #ffe9e9;
+    color: #b52b2b;
+}
+
+@media (max-width: 600px) {
+    .edit-job-card {
+        padding: 20px;
+    }
+
+    .edit-job-buttons {
+        flex-direction: column;
+    }
+}

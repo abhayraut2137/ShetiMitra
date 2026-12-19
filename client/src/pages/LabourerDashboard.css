@@ -1,0 +1,381 @@
+.labourer-dashboard {
+    min-height: 100vh;
+    background: #f5f8f2;
+    color: #263b2b;
+}
+
+.labourer-header {
+    background: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.labourer-header h1 {
+    color: #397447;
+}
+
+.labourer-header p {
+    color: #718071;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.labourer-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.labourer-header-actions button {
+    background: #397447;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 7px;
+}
+
+.labourer-main {
+    padding: 35px 8%;
+}
+
+.labourer-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #eaf3e8;
+    padding: 30px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    gap: 20px;
+}
+
+.labourer-welcome h2 {
+    margin-bottom: 8px;
+}
+
+.labourer-welcome p {
+    color: #718071;
+}
+
+.availability-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.availability-control span {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.availability-control button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.availability-control .available {
+    background: #d8f2dc;
+    color: #26733a;
+}
+
+.availability-control .unavailable {
+    background: #fce3df;
+    color: #b44337;
+}
+
+.labourer-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.labourer-stat-card {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.labourer-stat-card h3 {
+    font-size: 28px;
+    color: #397447;
+    margin-bottom: 7px;
+}
+
+.labourer-stat-card p {
+    color: #718071;
+}
+
+.labourer-content {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+}
+
+.labourer-tabs {
+    display: flex;
+    gap: 25px;
+    border-bottom: 1px solid #e7ede5;
+    margin-bottom: 25px;
+}
+
+.labourer-tabs button {
+    padding: 12px 5px;
+    border: none;
+    background: transparent;
+    color: #718071;
+    font-weight: 600;
+}
+
+.labourer-tabs button.active {
+    color: #397447;
+    border-bottom: 3px solid #397447;
+}
+
+.job-filters {
+    background: #f7faf5;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.job-filters h3 {
+    margin-bottom: 15px;
+}
+
+.filter-fields {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.filter-fields input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #dce5da;
+    border-radius: 7px;
+    outline: none;
+}
+
+.filter-fields input:focus {
+    border-color: #397447;
+}
+
+.labourer-jobs-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.labourer-jobs-heading span {
+    color: #718071;
+    font-size: 14px;
+}
+
+.labourer-job-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.labourer-job-card {
+    border: 1px solid #e7ede5;
+    padding: 22px;
+    border-radius: 11px;
+}
+
+.labourer-job-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.labourer-job-top h3 {
+    margin-bottom: 6px;
+}
+
+.labourer-job-top span {
+    color: #718071;
+    font-size: 13px;
+}
+
+.labourer-job-top strong {
+    color: #397447;
+    font-size: 20px;
+}
+
+.labourer-job-description {
+    color: #718071;
+    line-height: 1.5;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.labourer-job-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.labourer-job-details p {
+    font-size: 13px;
+    color: #596b5b;
+}
+
+.apply-job-button {
+    width: 100%;
+    padding: 12px;
+    background: #397447;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-weight: 600;
+}
+
+.apply-job-button:hover:not(:disabled) {
+    background: #286739;
+}
+
+.apply-job-button:disabled {
+    background: #aeb9ad;
+    cursor: not-allowed;
+}
+
+.labourer-empty {
+    text-align: center;
+    padding: 40px 15px;
+    color: #718071;
+}
+
+.labourer-empty h3 {
+    color: #354b38;
+    margin-bottom: 8px;
+}
+
+.my-applications {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.my-applications > h2 {
+    margin-bottom: 5px;
+}
+
+.my-application-card {
+    border: 1px solid #e7ede5;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.my-application-card h3 {
+    margin-bottom: 10px;
+}
+
+.my-application-card p {
+    color: #718071;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.labourer-application-status {
+    display: inline-block;
+    margin-top: 7px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+    background: #fff2d9;
+    color: #986b15;
+}
+
+.labourer-application-status.accepted {
+    background: #d8f2dc;
+    color: #26733a;
+}
+
+.labourer-application-status.rejected,
+.labourer-application-status.withdrawn {
+    background: #fce3df;
+    color: #b44337;
+}
+
+.withdraw-button {
+    padding: 10px 16px;
+    border: none;
+    background: #c65348;
+    color: white;
+    border-radius: 7px;
+}
+
+.labourer-error {
+    color: #b44337;
+    margin-bottom: 15px;
+}
+
+.labourer-loading {
+    padding: 50px;
+    text-align: center;
+}
+
+@media (max-width: 800px) {
+    .labourer-main {
+        padding: 25px 5%;
+    }
+
+    .filter-fields {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .labourer-job-list {
+        grid-template-columns: 1fr;
+    }
+
+    .labourer-welcome {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 500px) {
+    .labourer-header {
+        padding: 18px 5%;
+    }
+
+    .labourer-header-actions {
+        gap: 8px;
+        flex-direction: column;
+        align-items: flex-end;
+    }
+
+    .labourer-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .labourer-content {
+        padding: 15px;
+    }
+
+    .my-application-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
