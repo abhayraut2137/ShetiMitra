@@ -1,271 +1,296 @@
-# 🌾 ShetiMitra (शेतीमित्र)
+ShetiMitra (शेतीमित्र)
 
-### Connecting Farmers & Workers
+Connecting Farmers & Agricultural Workers
 
-ShetiMitra is a location-based agricultural labour marketplace designed to connect farmers with nearby agricultural workers. It simplifies the process of finding labourers for farming activities by allowing farmers to post job requirements and workers to discover and apply for suitable opportunities.
+ShetiMitra is a MERN stack web application designed to make it easier for farmers to find agricultural workers and for labourers to find available work.
 
-The platform aims to make agricultural labour management more accessible, organised, and efficient.
+Farmers can post job requirements by specifying the type of work, number of workers needed, date, time, location and payment. Labourers can browse available jobs and apply according to their availability.
 
----
+The main aim of the project is to simplify the process of finding agricultural labour through a single platform.
 
-## 📌 Problem Statement
+Features
 
-Farmers often face difficulties finding sufficient agricultural labourers, especially during busy farming seasons. Traditional methods of finding workers rely heavily on personal contacts and local networks.
+Farmer
 
-ShetiMitra addresses this problem by providing a digital platform where farmers can post their labour requirements and workers can find available agricultural jobs based on their location and preferences.
+Register and log in as a farmer.
 
----
+Create agricultural job postings.
 
-## ✨ Key Features
+Specify work details, required workers, payment, date, time and location.
 
-### 👨‍🌾 Farmer Module
-- Farmer registration and login.
-- Create agricultural job postings.
-- Specify work details, required workers, payment, date, time, and location.
-- View and manage posted jobs.
-- Edit, close, and delete job postings.
-- View labourer applications.
-- Accept or reject applications.
-- Track the number of workers hired.
+Edit and delete job postings.
 
-### 👷 Labourer Module
-- Labourer registration and login.
-- Browse available agricultural jobs.
-- Filter jobs by village, taluka, district, and minimum payment.
-- Apply for available jobs.
-- View application status.
-- Withdraw pending applications.
-- Manage availability status.
+View applications received for posted jobs.
 
-### 🔐 Authentication & Security
-- JWT-based authentication.
-- Password hashing using bcryptjs.
-- Role-based access for farmers and labourers.
-- Protected API routes.
-- Input validation and error handling.
+Accept or reject labourer applications.
 
-### 🌐 Additional Features
-- English interface with an option to switch to Marathi.
-- Responsive user interface.
-- MongoDB database integration.
-- Location-based job discovery.
+Track accepted workers and remaining vacancies.
 
----
+View all posted jobs, including closed jobs.
 
-## 🛠️ Technology Stack
+Labourer
 
-| Category | Technology |
-|---|---|
-| Frontend | React.js |
-| Build Tool | Vite |
-| Styling | CSS3 |
-| Backend | Node.js |
-| Backend Framework | Express.js |
-| Database | MongoDB Atlas |
-| ODM | Mongoose |
-| Authentication | JSON Web Token (JWT) |
-| Password Security | bcryptjs |
-| HTTP Client | Axios |
-| Routing | React Router DOM |
-| Development Tool | Nodemon |
+Register and log in as a labourer.
 
----
+Browse available agricultural jobs.
 
-## 🏗️ Project Architecture
+View job details before applying.
 
-ShetiMitra follows a MERN stack architecture.
+Apply for suitable jobs.
 
-```text
-                ShetiMitra
-                    |
-          ---------------------
-          |                   |
-       Frontend             Backend
-       React.js            Node.js
-          |                Express.js
-          |                   |
-       Axios ------------ REST API
-                              |
-                          Mongoose
-                              |
-                         MongoDB Atlas
-```
+Withdraw pending applications.
 
----
+View application status.
 
-## 📂 Project Structure
+Update availability to control whether they can apply for jobs.
 
-```text
+General
+
+JWT-based authentication.
+
+Role-based access control for farmers and labourers.
+
+English interface with an option to switch to Marathi.
+
+Frontend form validation.
+
+Centralized Axios configuration for API requests.
+
+Global backend error-handling middleware.
+
+Toast notifications for important actions.
+
+Technologies Used
+
+Category
+
+Technologies
+
+Frontend
+
+React.js, JavaScript, HTML5, CSS3
+
+Backend
+
+Node.js, Express.js
+
+Database
+
+MongoDB Atlas, Mongoose
+
+API Communication
+
+Axios, REST APIs
+
+Authentication
+
+JSON Web Token (JWT), bcryptjs
+
+Routing
+
+React Router
+
+Development Tools
+
+VS Code, Git, GitHub, Code0
+
+Build Tool
+
+Vite
+
+Application Architecture
+
+ShetiMitra follows a client-server architecture using the MERN stack.
+
+              User
+                |
+                v
+       React Frontend
+                |
+          Axios Instance
+                |
+          REST API Calls
+                |
+                v
+       Node.js + Express
+                |
+       Routes and Middleware
+                |
+          Controllers
+                |
+                v
+          Mongoose ODM
+                |
+                v
+          MongoDB Atlas
+
+Main Components
+
+Frontend: Provides separate interfaces and dashboards for farmers and labourers.
+
+API Layer: Handles communication between the frontend and backend using Axios and REST APIs.
+
+Backend: Express routes, controllers and middleware handle application logic, authentication and validation.
+
+Database: MongoDB stores user accounts, job postings and job applications.
+
+Project Structure
+
 ShetiMitra/
 │
 ├── client/
 │   ├── public/
-│   ├── src/
-│   │   ├── assets/
-│   │   ├── pages/
-│   │   │   ├── Register.jsx
-│   │   │   ├── Login.jsx
-│   │   │   ├── FarmerDashboard.jsx
-│   │   │   ├── LabourerDashboard.jsx
-│   │   │   ├── CreateJob.jsx
-│   │   │   ├── EditJob.jsx
-│   │   │   └── JobDetails.jsx
-│   │   ├── App.jsx
-│   │   ├── App.css
-│   │   ├── index.css
-│   │   └── main.jsx
-│   └── package.json
+│   └── src/
+│       ├── api/
+│       ├── components/
+│       ├── context/
+│       ├── pages/
+│       └── ...
 │
 ├── server/
 │   ├── config/
-│   │   └── db.js
 │   ├── controllers/
 │   ├── middleware/
 │   ├── models/
 │   ├── routes/
-│   ├── .env
-│   ├── package.json
+│   ├── utils/
 │   └── server.js
 │
-├── .gitignore
-└── README.md
-```
+├── screenshots/
+│   ├── Application/
+│   └── CODE0/
+│
+├── code0_documentation.md
+├── README.md
+└── .gitignore
 
----
+Setup and Installation
 
-## ⚙️ Installation and Setup
-
-### Prerequisites
+Prerequisites
 
 Make sure the following are installed:
 
-- Node.js
-- npm
-- MongoDB Atlas account
-- Git
+Node.js and npm
 
-### 1. Clone the Repository
+MongoDB Atlas account
 
-```bash
+Git
+
+1. Clone the repository
+
 git clone https://github.com/abhayraut2137/ShetiMitra.git
+
+2. Open the project directory
+
 cd ShetiMitra
-```
 
-### 2. Setup Backend
+3. Install backend dependencies
 
-```bash
 cd server
 npm install
-```
 
-Create a `.env` file inside the server directory:
+4. Configure environment variables
 
-```env
+Create a .env file inside the server directory.
+
+Add the following:
+
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_secret_key
-```
+JWT_SECRET=your_jwt_secret
 
-Start the backend server:
+Replace the placeholder values with your own MongoDB connection string and JWT secret.
 
-```bash
+5. Start the backend server
+
 npm run dev
-```
 
-Backend runs at:
+The backend runs on:
 
-```text
 http://localhost:5000
-```
 
-### 3. Setup Frontend
+6. Install frontend dependencies
 
 Open another terminal:
 
-```bash
 cd client
 npm install
-```
 
-Start the frontend:
+7. Start the frontend
 
-```bash
 npm run dev
-```
 
-Frontend runs at:
+The frontend runs on:
 
-```text
 http://localhost:5173
-```
 
----
+Open the frontend URL in your browser to use ShetiMitra.
 
-## 🔗 API Endpoints
+Application Screenshots
 
-### Authentication
+Homepage
+Login
+Farmer Dashboard
+Create Job
+Labourer Dashboard
+Job Applications
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/auth/register` | Register a user |
-| POST | `/api/auth/login` | Login a user |
+AI-Assisted Development Experience – Code0
 
-### Jobs
+During the development of ShetiMitra, I used Code0, an AI-powered development assistant available through VS Code, to help analyse the existing codebase and plan improvements.
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/jobs` | Get available jobs |
-| GET | `/api/jobs/:id` | Get job details |
-| POST | `/api/jobs` | Create a job |
-| PUT | `/api/jobs/:id` | Update a job |
-| DELETE | `/api/jobs/:id` | Delete a job |
+I used it to understand the existing API implementation, identify areas that could be improved and plan changes before implementing them.
 
-### Applications
+Tasks Performed Using Code0
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/applications/jobs/:jobId` | Apply for a job |
-| GET | `/api/applications/jobs/:jobId` | View job applications |
-| GET | `/api/applications/my` | View own applications |
-| PUT | `/api/applications/:id` | Accept or reject an application |
-| PUT | `/api/applications/:id/withdraw` | Withdraw an application |
+1. API Handling Analysis
 
-### User Management
+Used Code0 to analyse the frontend API calls, Axios implementations, backend routes, controllers, authentication, request and response structures, validation and error handling.
 
-| Method | Endpoint | Description |
-|---|---|---|
-| PUT | `/api/users/availability` | Update labourer availability |
+It also identified areas where API handling could be made more consistent.
 
----
+2. Centralized Axios Implementation Planning
 
-## 🔄 Application Workflow
+Asked Code0 to prepare an implementation plan for introducing a shared Axios instance. The plan covered the new Axios configuration file and the existing frontend files that needed to be updated.
 
-1. Users register as either farmers or labourers.
-2. Farmers log in and create agricultural job postings.
-3. Labourers log in and browse available jobs.
-4. Labourers apply for suitable opportunities.
-5. Farmers review incoming applications.
-6. Farmers accept or reject applications.
-7. The system updates the accepted worker count and job status.
+3. Axios Instance Implementation
 
----
+Used Code0 to start creating the centralized Axios instance, including base URL configuration, request and response interceptors, JWT handling and network error handling.
 
-## 🚀 Future Enhancements
+Code0 also updated the Login and Register components to use the shared API instance. The implementation was partially completed before the AI service reached its usage limit.
 
-- Advanced location-based job recommendations.
-- Notifications for application updates.
-- More regional language support.
-- Improved job discovery and filtering.
-- Enhanced mobile experience.
+Independent Development and Verification
 
----
+After the Code0 session, I continued the implementation manually, completing the Axios migration across the remaining frontend pages and checking that existing API functionality was preserved.
 
-## 👨‍💻 Developer
+I also independently implemented and tested additional improvements:
 
-**Abhay Raut**
+Shared backend job validation.
 
-GitHub: [abhayraut2137](https://github.com/abhayraut2137)
+Global backend error-handling middleware.
 
----
+Frontend form validation.
 
-### ShetiMitra – Making Agricultural Labour Management Easier.
+Toast notification system.
+
+The Code0 activity documentation and supporting screenshots are available in this repository.
+
+For more details, see code0_documentation.md.
+
+Current Limitations
+
+Payments between farmers and labourers are handled directly, outside the application.
+
+The application does not currently provide real-time worker tracking.
+
+There is no built-in chat or messaging system.
+
+The application currently focuses on connecting farmers with workers through job postings and applications.
+
+Repository
+
+GitHub: https://github.com/abhayraut2137/ShetiMitra
+
+The repository contains the frontend, backend, project documentation and screenshots.
+
+Demonstration: The application can currently be run locally by following the setup instructions above. A publicly hosted demonstration link is not currently available.
