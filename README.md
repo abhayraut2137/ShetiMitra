@@ -1,6 +1,5 @@
-ShetiMitra (शेतीमित्र)
-
-Connecting Farmers & Agricultural Workers
+# ShetiMitra (शेतीमित्र)
+### Connecting Farmers & Agricultural Workers
 
 ShetiMitra is a MERN stack web application designed to make it easier for farmers to find agricultural workers and for labourers to find available work.
 
@@ -8,134 +7,109 @@ Farmers can post job requirements by specifying the type of work, number of work
 
 The main aim of the project is to simplify the process of finding agricultural labour through a single platform.
 
-Features
+---
 
-Farmer
+## Features
 
-Register and log in as a farmer.
+### Farmer
+- Register and log in as a farmer.
+- Create agricultural job postings.
+- Specify work details, required workers, payment, date, time and location.
+- Edit and delete job postings.
+- View applications received for posted jobs.
+- Accept or reject labourer applications.
+- Track accepted workers and remaining vacancies.
+- View all posted jobs, including closed jobs.
 
-Create agricultural job postings.
+### Labourer
+- Register and log in as a labourer.
+- Browse available agricultural jobs.
+- View job details before applying.
+- Apply for suitable jobs.
+- Withdraw pending applications.
+- View application status.
+- Update availability to control whether they can apply for jobs.
 
-Specify work details, required workers, payment, date, time and location.
+### General
+- JWT-based authentication.
+- Role-based access control for farmers and labourers.
+- English interface with an option to switch to Marathi.
+- Frontend form validation.
+- Centralized Axios configuration for API requests.
+- Global backend error-handling middleware.
+- Toast notifications for important actions.
 
-Edit and delete job postings.
+---
 
-View applications received for posted jobs.
+## Technologies Used
 
-Accept or reject labourer applications.
+**Frontend**
+- React.js
+- JavaScript
+- HTML5
+- CSS3
+- React Router
+- Axios
 
-Track accepted workers and remaining vacancies.
+**Backend**
+- Node.js
+- Express.js
+- REST APIs
 
-View all posted jobs, including closed jobs.
+**Database and Authentication**
+- MongoDB Atlas
+- Mongoose
+- JSON Web Token (JWT)
+- bcryptjs
 
-Labourer
+**Development Tools**
+- Visual Studio Code
+- Git and GitHub
+- Code0
+- Vite
 
-Register and log in as a labourer.
+---
 
-Browse available agricultural jobs.
-
-View job details before applying.
-
-Apply for suitable jobs.
-
-Withdraw pending applications.
-
-View application status.
-
-Update availability to control whether they can apply for jobs.
-
-General
-
-JWT-based authentication.
-
-Role-based access control for farmers and labourers.
-
-English interface with an option to switch to Marathi.
-
-Frontend form validation.
-
-Centralized Axios configuration for API requests.
-
-Global backend error-handling middleware.
-
-Toast notifications for important actions.
-
-Technologies Used
-
-Category
-
-Technologies
-
-Frontend
-
-React.js, JavaScript, HTML5, CSS3
-
-Backend
-
-Node.js, Express.js
-
-Database
-
-MongoDB Atlas, Mongoose
-
-API Communication
-
-Axios, REST APIs
-
-Authentication
-
-JSON Web Token (JWT), bcryptjs
-
-Routing
-
-React Router
-
-Development Tools
-
-VS Code, Git, GitHub, Code0
-
-Build Tool
-
-Vite
-
-Application Architecture
+## Application Architecture
 
 ShetiMitra follows a client-server architecture using the MERN stack.
 
-              User
-                |
-                v
-       React Frontend
-                |
-          Axios Instance
-                |
-          REST API Calls
-                |
-                v
-       Node.js + Express
-                |
-       Routes and Middleware
-                |
-          Controllers
-                |
-                v
-          Mongoose ODM
-                |
-                v
-          MongoDB Atlas
+```text
+                  User
+                    |
+                    v
+             React Frontend
+                    |
+              Axios Instance
+                    |
+              REST API Calls
+                    |
+                    v
+             Node.js + Express
+                    |
+           Routes and Middleware
+                    |
+               Controllers
+                    |
+                    v
+              Mongoose ODM
+                    |
+                    v
+              MongoDB Atlas
+```
 
-Main Components
+### Main Components
 
-Frontend: Provides separate interfaces and dashboards for farmers and labourers.
+- **Frontend:** Provides separate interfaces and dashboards for farmers and labourers.
+- **API Layer:** Handles communication between the frontend and backend using Axios and REST APIs.
+- **Backend:** Express routes, controllers and middleware handle application logic, authentication and validation.
+- **Database:** MongoDB stores user accounts, job postings and job applications.
 
-API Layer: Handles communication between the frontend and backend using Axios and REST APIs.
+---
 
-Backend: Express routes, controllers and middleware handle application logic, authentication and validation.
+## Project Structure
 
-Database: MongoDB stores user accounts, job postings and job applications.
-
-Project Structure
-
+```text
 ShetiMitra/
 │
 ├── client/
@@ -163,134 +137,177 @@ ShetiMitra/
 ├── code0_documentation.md
 ├── README.md
 └── .gitignore
+```
 
-Setup and Installation
+---
 
-Prerequisites
+## Setup and Installation
+
+### Prerequisites
 
 Make sure the following are installed:
 
-Node.js and npm
+- Node.js and npm
+- MongoDB Atlas account
+- Git
 
-MongoDB Atlas account
+### 1. Clone the repository
 
-Git
-
-1. Clone the repository
-
+```bash
 git clone https://github.com/abhayraut2137/ShetiMitra.git
+```
 
-2. Open the project directory
+### 2. Open the project directory
 
+```bash
 cd ShetiMitra
+```
 
-3. Install backend dependencies
+### 3. Install backend dependencies
 
+```bash
 cd server
 npm install
+```
 
-4. Configure environment variables
+### 4. Configure environment variables
 
-Create a .env file inside the server directory.
+Create a `.env` file inside the `server` directory.
 
 Add the following:
 
+```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
+```
 
 Replace the placeholder values with your own MongoDB connection string and JWT secret.
 
-5. Start the backend server
+### 5. Start the backend server
 
+```bash
 npm run dev
+```
 
 The backend runs on:
 
-http://localhost:5000
+`http://localhost:5000`
 
-6. Install frontend dependencies
+### 6. Install frontend dependencies
 
 Open another terminal:
 
+```bash
 cd client
 npm install
+```
 
-7. Start the frontend
+### 7. Start the frontend
 
+```bash
 npm run dev
+```
 
 The frontend runs on:
 
-http://localhost:5173
+`http://localhost:5173`
 
 Open the frontend URL in your browser to use ShetiMitra.
 
-Application Screenshots
+---
 
-Homepage
-Login
-Farmer Dashboard
-Create Job
-Labourer Dashboard
-Job Applications
+## Application Screenshots
 
-AI-Assisted Development Experience – Code0
+### Homepage
+
+![ShetiMitra Homepage](screenshots/Application/homepage.png)
+
+### Login
+
+![Login Page](screenshots/Application/login.png)
+
+### Farmer Dashboard
+
+![Farmer Dashboard](screenshots/Application/farmer_dashboard.png)
+
+### Create Job
+
+![Create Job](screenshots/Application/Create_job.png)
+
+### Labourer Dashboard
+
+![Labourer Dashboard](screenshots/Application/Labour_dashboard.png)
+
+### Job Applications
+
+![Job Applications](screenshots/Application/Job_applications.png)
+
+---
+
+## AI-Assisted Development Experience – Code0
 
 During the development of ShetiMitra, I used Code0, an AI-powered development assistant available through VS Code, to help analyse the existing codebase and plan improvements.
 
 I used it to understand the existing API implementation, identify areas that could be improved and plan changes before implementing them.
 
-Tasks Performed Using Code0
+### Tasks Performed Using Code0
 
-1. API Handling Analysis
+**1. API Handling Analysis**
 
 Used Code0 to analyse the frontend API calls, Axios implementations, backend routes, controllers, authentication, request and response structures, validation and error handling.
 
 It also identified areas where API handling could be made more consistent.
 
-2. Centralized Axios Implementation Planning
+**2. Centralized Axios Implementation Planning**
 
 Asked Code0 to prepare an implementation plan for introducing a shared Axios instance. The plan covered the new Axios configuration file and the existing frontend files that needed to be updated.
 
-3. Axios Instance Implementation
+**3. Axios Instance Implementation**
 
 Used Code0 to start creating the centralized Axios instance, including base URL configuration, request and response interceptors, JWT handling and network error handling.
 
 Code0 also updated the Login and Register components to use the shared API instance. The implementation was partially completed before the AI service reached its usage limit.
 
-Independent Development and Verification
+### Independent Development and Verification
 
 After the Code0 session, I continued the implementation manually, completing the Axios migration across the remaining frontend pages and checking that existing API functionality was preserved.
 
 I also independently implemented and tested additional improvements:
 
-Shared backend job validation.
-
-Global backend error-handling middleware.
-
-Frontend form validation.
-
-Toast notification system.
+- Shared backend job validation.
+- Global backend error-handling middleware.
+- Frontend form validation.
+- Toast notification system.
 
 The Code0 activity documentation and supporting screenshots are available in this repository.
 
-For more details, see code0_documentation.md.
+For more details, see [Code0 Documentation](code0_documentation.md).
 
-Current Limitations
+---
 
-Payments between farmers and labourers are handled directly, outside the application.
+## Current Limitations
 
-The application does not currently provide real-time worker tracking.
+- Payments between farmers and labourers are handled directly, outside the application.
+- The application does not currently provide real-time worker tracking.
+- There is no built-in chat or messaging system.
+- The application currently focuses on connecting farmers with workers through job postings and applications.
 
-There is no built-in chat or messaging system.
+---
 
-The application currently focuses on connecting farmers with workers through job postings and applications.
+## Repository and Demonstration
 
-Repository
-
-GitHub: https://github.com/abhayraut2137/ShetiMitra
+**GitHub Repository:**  
+https://github.com/abhayraut2137/ShetiMitra
 
 The repository contains the frontend, backend, project documentation and screenshots.
 
-Demonstration: The application can currently be run locally by following the setup instructions above. A publicly hosted demonstration link is not currently available.
+**Demonstration:** The application can currently be run locally by following the setup instructions above. A publicly hosted demonstration link is not currently available.
+
+---
+
+## Author
+
+**Abhay Raut**  
+BE – Information Technology  
+International Institute of Information Technology, Pune
