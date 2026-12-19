@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
+import { api } from "../api/axiosInstance";
+import { useToast } from "../context/ToastContext";
 import "./LabourerDashboard.css";
 
 function LabourerDashboard() {
     const navigate = useNavigate();
+    const { showToast } = useToast();
 
     const user = JSON.parse(localStorage.getItem("user") || "{}");
-    const token = localStorage.getItem("token");
 
     const [jobs, setJobs] = useState([]);
     const [applications, setApplications] = useState([]);
@@ -24,32 +25,35 @@ function LabourerDashboard() {
         minPayment: ""
     });
 
-    const headers = {
-        Authorization: `Bearer ${token}`
-    };
-
     const fetchJobs = async () => {
         try {
-            const response = await axios.get(
-                "http://localhost:5000/api/jobs"
-            );
+            const response = await api.get("/jobs");
 
-            setJobs(Array.isArray(response.data) ? response.data : response.data.jobs || []);
+            setJobs(
+                Array.isArray(response.data)
+                    ? response.data
+                    : response.data.jobs || []
+            );
         } catch (err) {
-            setError("Unable to load available jobs.");
+            setError(
+                err.response?.data?.message ||
+                err.message ||
+                "Unable to load available jobs."
+            );
         }
     };
 
     const fetchApplications = async () => {
         try {
-            const response = await axios.get(
-                "http://localhost:5000/api/applications/my",
-                { headers }
-            );
+            const response = await api.get("/applications/my");
 
             setApplications(response.data.applications || []);
         } catch (err) {
-            setError("Unable to load your applications.");
+            setError(
+                err.response?.data?.message ||
+                err.message ||
+                "Unable to load your applications."
+            );
         }
     };
 
@@ -66,7 +70,7 @@ function LabourerDashboard() {
     };
 
     useEffect(() => {
-        if (!token || user.role !== "labourer") {
+        if (!localStorage.getItem("token") || user.role !== "labourer") {
             navigate("/login");
             return;
         }
@@ -76,19 +80,17 @@ function LabourerDashboard() {
 
     const applyForJob = async (jobId) => {
         try {
-            await axios.post(
-                `http://localhost:5000/api/applications/jobs/${jobId}`,
-                {},
-                { headers }
-            );
+            await api.post(`/applications/jobs/${jobId}`, {});
 
-            alert("Application submitted successfully!");
+            showToast("Application submitted successfully!", "success");
             await loadDashboard();
 
         } catch (err) {
-            alert(
+            showToast(
                 err.response?.data?.message ||
-                "Unable to apply for this job."
+                err.message ||
+                "Unable to apply for this job.",
+                "error"
             );
         }
     };
@@ -99,19 +101,17 @@ function LabourerDashboard() {
         }
 
         try {
-            await axios.put(
-                `http://localhost:5000/api/applications/${applicationId}/withdraw`,
-                {},
-                { headers }
-            );
+            await api.put(`/applications/${applicationId}/withdraw`, {});
 
-            alert("Application withdrawn successfully!");
+            showToast("Application withdrawn successfully!", "success");
             await loadDashboard();
 
         } catch (err) {
-            alert(
+            showToast(
                 err.response?.data?.message ||
-                "Unable to withdraw application."
+                err.message ||
+                "Unable to withdraw application.",
+                "error"
             );
         }
     };
@@ -120,18 +120,25 @@ function LabourerDashboard() {
         try {
             const newAvailability = !availability;
 
-            await axios.put(
-                "http://localhost:5000/api/users/availability",
-                { availability: newAvailability },
-                { headers }
-            );
+            await api.put("/users/availability", {
+                availability: newAvailability
+            });
 
             setAvailability(newAvailability);
 
+            showToast(
+                newAvailability
+                    ? "You are now available for work."
+                    : "You are now marked as unavailable.",
+                "success"
+            );
+
         } catch (err) {
-            alert(
+            showToast(
                 err.response?.data?.message ||
-                "Unable to update availability."
+                err.message ||
+                "Unable to update availability.",
+                "error"
             );
         }
     };

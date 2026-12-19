@@ -1,42 +1,38 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
-import axios from "axios";
+import { api } from "../api/axiosInstance";
+import { useToast } from "../context/ToastContext";
 import "./JobDetails.css";
 
 function JobDetails() {
     const { id } = useParams();
     const navigate = useNavigate();
+    const { showToast } = useToast();
 
     const [job, setJob] = useState(null);
     const [applications, setApplications] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
-    const token = localStorage.getItem("token");
-
     const fetchDetails = async () => {
         try {
-            const jobResponse = await axios.get(
-                `http://localhost:5000/api/jobs/${id}`
-            );
+            const jobResponse = await api.get(`/jobs/${id}`);
 
             setJob(jobResponse.data);
 
-            const applicationResponse = await axios.get(
-                `http://localhost:5000/api/applications/jobs/${id}`,
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
+            const applicationResponse = await api.get(
+                `/applications/jobs/${id}`
             );
 
             const data = applicationResponse.data;
-            setApplications(Array.isArray(data) ? data : data.applications || []);
+            setApplications(
+                Array.isArray(data) ? data : data.applications || []
+            );
 
         } catch (err) {
             setError(
                 err.response?.data?.message ||
+                err.message ||
                 "Unable to load job details."
             );
         } finally {
@@ -47,81 +43,69 @@ function JobDetails() {
     useEffect(() => {
         fetchDetails();
     }, [id]);
+
     const closeJob = async () => {
-    const confirmed = window.confirm(
-        "Are you sure you want to close this job? Labourers will no longer be able to apply."
-    );
-
-    if (!confirmed) return;
-
-    try {
-        await axios.put(
-            `http://localhost:5000/api/jobs/${id}`,
-            { status: "closed" },
-            {
-                headers: {
-                    Authorization: `Bearer ${token}`
-                }
-            }
+        const confirmed = window.confirm(
+            "Are you sure you want to close this job? Labourers will no longer be able to apply."
         );
 
-        alert("Job closed successfully!");
-        await fetchDetails();
+        if (!confirmed) return;
 
-    } catch (err) {
-        alert(
-            err.response?.data?.message ||
-            "Unable to close job."
-        );
-    }
-};
-
-const deleteJob = async () => {
-    const confirmed = window.confirm(
-        "Are you sure you want to permanently delete this job?"
-    );
-
-    if (!confirmed) return;
-
-    try {
-        await axios.delete(
-            `http://localhost:5000/api/jobs/${id}`,
-            {
-                headers: {
-                    Authorization: `Bearer ${token}`
-                }
-            }
-        );
-
-        alert("Job deleted successfully!");
-        navigate("/dashboard");
-
-    } catch (err) {
-        alert(
-            err.response?.data?.message ||
-            "Unable to delete job."
-        );
-    }
-};
-    const updateStatus = async (applicationId, status) => {
         try {
-            await axios.put(
-                `http://localhost:5000/api/applications/${applicationId}`,
-                { status },
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
-            );
+            await api.put(`/jobs/${id}`, { status: "closed" });
 
-            alert(`Application ${status} successfully!`);
-            fetchDetails();
+            showToast("Job closed successfully!", "success");
+            await fetchDetails();
 
         } catch (err) {
-            alert(
+            showToast(
                 err.response?.data?.message ||
-                "Unable to update application."
+                err.message ||
+                "Unable to close job.",
+                "error"
+            );
+        }
+    };
+
+    const deleteJob = async () => {
+        const confirmed = window.confirm(
+            "Are you sure you want to permanently delete this job?"
+        );
+
+        if (!confirmed) return;
+
+        try {
+            await api.delete(`/jobs/${id}`);
+
+            showToast("Job deleted successfully!", "success");
+            navigate("/dashboard");
+
+        } catch (err) {
+            showToast(
+                err.response?.data?.message ||
+                err.message ||
+                "Unable to delete job.",
+                "error"
+            );
+        }
+    };
+
+    const updateStatus = async (applicationId, status) => {
+        try {
+            await api.put(
+                `/applications/${applicationId}`,
+                { status }
+            );
+
+            showToast(`Application ${status} successfully!`, "success");
+            await fetchDetails();
+
+        } catch (err) {
+            showToast(
+                err.response?.data?.message ||
+                err.message ||
+                "Unable to update application.",
+                "error"
             );
         }
     };
@@ -154,37 +138,38 @@ const deleteJob = async () => {
 
             <section className="job-info-card">
                 <div className="job-info-heading">
-                <div>
-                    <h2>{job.title}</h2>
-                    <span className={`job-status ${job.status}`}>
-                        {job.status}
-                    </span>
-                </div>
+                    <div>
+                        <h2>{job.title}</h2>
+                        <span className={`job-status ${job.status}`}>
+                            {job.status}
+                        </span>
+                    </div>
 
-                <div className="job-management-actions">
-                    <button
-                        className="edit-job-button"
-                        onClick={() => navigate(`/farmer/jobs/${id}/edit`)}
-                    >
-                        Edit Job
-                    </button>
-                    {job.status === "open" && (
+                    <div className="job-management-actions">
                         <button
-                            className="close-job-button"
-                            onClick={closeJob}
+                            className="edit-job-button"
+                            onClick={() => navigate(`/farmer/jobs/${id}/edit`)}
                         >
-                            Close Job
+                            Edit Job
                         </button>
-                    )}
 
-                    <button
-                        className="delete-job-button"
-                        onClick={deleteJob}
-                    >
-                        Delete Job
-                    </button>
+                        {job.status === "open" && (
+                            <button
+                                className="close-job-button"
+                                onClick={closeJob}
+                            >
+                                Close Job
+                            </button>
+                        )}
+
+                        <button
+                            className="delete-job-button"
+                            onClick={deleteJob}
+                        >
+                            Delete Job
+                        </button>
+                    </div>
                 </div>
-            </div>
 
                 <p className="job-description">{job.description}</p>
 

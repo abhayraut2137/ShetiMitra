@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
+import { api } from "../api/axiosInstance";
 import "./FarmerDashboard.css";
 
 function FarmerDashboard() {
@@ -16,9 +16,8 @@ function FarmerDashboard() {
     useEffect(() => {
         const fetchJobs = async () => {
             try {
-                const response = await axios.get(
-                    "http://localhost:5000/api/jobs"
-                );
+                const response = await api.get("/jobs/my");
+                setJobs(Array.isArray(response.data) ? response.data : []);
 
                 const allJobs = Array.isArray(response.data)
                     ? response.data
@@ -32,13 +31,21 @@ function FarmerDashboard() {
                 setJobs(myJobs);
 
             } catch (err) {
-                setError("Unable to load your jobs. Please try again.");
+                setError(
+                    err.response?.data?.message ||
+                    err.message ||
+                    "Unable to load your jobs. Please try again."
+                );
             } finally {
                 setLoading(false);
             }
         };
 
-        fetchJobs();
+        if (user?.id) {
+            fetchJobs();
+        } else {
+            setLoading(false);
+        }
     }, [user?.id]);
 
     const handleLogout = () => {

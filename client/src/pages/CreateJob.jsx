@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import axios from "axios";
+import { api } from "../api/axiosInstance";
 import "./CreateJob.css";
 
 function CreateJob() {
@@ -36,42 +36,92 @@ function CreateJob() {
         });
     };
 
+    // Validate job details before submitting
+    const validateForm = () => {
+        if (!formData.title.trim()) {
+            return "Please enter a job title";
+        }
+
+        if (!formData.workType) {
+            return "Please select a work type";
+        }
+
+        if (!formData.description.trim()) {
+            return "Please enter a job description";
+        }
+
+        if (
+            !/^\d+$/.test(formData.numberOfWorkers) ||
+            Number(formData.numberOfWorkers) < 1
+        ) {
+            return "Number of workers must be a positive whole number";
+        }
+
+        if (
+            !/^\d+(\.\d+)?$/.test(formData.paymentPerWorker) ||
+            Number(formData.paymentPerWorker) <= 0
+        ) {
+            return "Payment per worker must be greater than zero";
+        }
+
+        if (!formData.workDate || formData.workDate < minDate) {
+            return "Please select a valid future or current date";
+        }
+
+        if (!formData.startTime) {
+            return "Please select a start time";
+        }
+
+        if (!formData.village.trim()) {
+            return "Please enter your village";
+        }
+
+        if (!formData.taluka.trim()) {
+            return "Please enter your taluka";
+        }
+
+        if (!formData.district.trim()) {
+            return "Please enter your district";
+        }
+
+        return null;
+    };
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError("");
+
+        const validationError = validateForm();
+
+        if (validationError) {
+            setError(validationError);
+            return;
+        }
+
         setLoading(true);
 
         try {
-            const token = localStorage.getItem("token");
-
-            await axios.post(
-                "http://localhost:5000/api/jobs",
-                {
-                    title: formData.title,
-                    description: formData.description,
-                    workType: formData.workType,
-                    numberOfWorkers: Number(formData.numberOfWorkers),
-                    paymentPerWorker: Number(formData.paymentPerWorker),
-                    workDate: formData.workDate,
-                    startTime: formData.startTime,
-                    location: {
-                        village: formData.village,
-                        taluka: formData.taluka,
-                        district: formData.district
-                    }
-                },
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
+            await api.post("/jobs", {
+                title: formData.title.trim(),
+                description: formData.description.trim(),
+                workType: formData.workType,
+                numberOfWorkers: Number(formData.numberOfWorkers),
+                paymentPerWorker: Number(formData.paymentPerWorker),
+                workDate: formData.workDate,
+                startTime: formData.startTime,
+                location: {
+                    village: formData.village.trim(),
+                    taluka: formData.taluka.trim(),
+                    district: formData.district.trim()
                 }
-            );
+            });
 
             navigate("/dashboard");
 
         } catch (err) {
             setError(
                 err.response?.data?.message ||
+                err.message ||
                 "Unable to create job. Please try again."
             );
         } finally {
@@ -81,7 +131,6 @@ function CreateJob() {
 
     return (
         <div className="create-job-page">
-
             <div className="create-job-container">
 
                 <Link to="/dashboard" className="back-link">
@@ -147,6 +196,7 @@ function CreateJob() {
                                 type="number"
                                 name="numberOfWorkers"
                                 min="1"
+                                step="1"
                                 placeholder="e.g. 10"
                                 value={formData.numberOfWorkers}
                                 onChange={handleChange}
@@ -159,7 +209,8 @@ function CreateJob() {
                             <input
                                 type="number"
                                 name="paymentPerWorker"
-                                min="1"
+                                min="0.01"
+                                step="any"
                                 placeholder="e.g. 500"
                                 value={formData.paymentPerWorker}
                                 onChange={handleChange}
@@ -237,7 +288,6 @@ function CreateJob() {
                 </form>
 
             </div>
-
         </div>
     );
 }

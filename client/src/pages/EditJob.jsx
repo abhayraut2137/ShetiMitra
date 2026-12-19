@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import axios from "axios";
+import { api } from "../api/axiosInstance";
+import { useToast } from "../context/ToastContext";
 import "./EditJob.css";
 
 function EditJob() {
     const { id } = useParams();
     const navigate = useNavigate();
-
-    const token = localStorage.getItem("token");
+    const { showToast } = useToast();
 
     const [formData, setFormData] = useState({
         title: "",
@@ -23,14 +23,21 @@ function EditJob() {
     });
 
     const [loading, setLoading] = useState(true);
+    const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
+
+    const today = new Date();
+
+    const minDate = [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, "0"),
+        String(today.getDate()).padStart(2, "0")
+    ].join("-");
 
     useEffect(() => {
         const fetchJob = async () => {
             try {
-                const response = await axios.get(
-                    `http://localhost:5000/api/jobs/${id}`
-                );
+                const response = await api.get(`/jobs/${id}`);
 
                 const job = response.data;
 
@@ -38,8 +45,8 @@ function EditJob() {
                     title: job.title,
                     description: job.description,
                     workType: job.workType,
-                    numberOfWorkers: job.numberOfWorkers,
-                    paymentPerWorker: job.paymentPerWorker,
+                    numberOfWorkers: String(job.numberOfWorkers),
+                    paymentPerWorker: String(job.paymentPerWorker),
                     workDate: new Date(job.workDate)
                         .toLocaleDateString("en-CA", {
                             timeZone: "Asia/Kolkata"
@@ -53,6 +60,7 @@ function EditJob() {
             } catch (err) {
                 setError(
                     err.response?.data?.message ||
+                    err.message ||
                     "Unable to load job details."
                 );
             } finally {
@@ -70,42 +78,97 @@ function EditJob() {
         });
     };
 
+    // Validate updated job details
+    const validateForm = () => {
+        if (!formData.title.trim()) {
+            return "Please enter a job title";
+        }
+
+        if (!formData.description.trim()) {
+            return "Please enter a job description";
+        }
+
+        if (!formData.workType.trim()) {
+            return "Please enter a work type";
+        }
+
+        if (
+            !/^\d+$/.test(formData.numberOfWorkers) ||
+            Number(formData.numberOfWorkers) < 1
+        ) {
+            return "Number of workers must be a positive whole number";
+        }
+
+        if (
+            !/^\d+(\.\d+)?$/.test(formData.paymentPerWorker) ||
+            Number(formData.paymentPerWorker) <= 0
+        ) {
+            return "Payment per worker must be greater than zero";
+        }
+
+        if (!formData.workDate || formData.workDate < minDate) {
+            return "Please select a valid future or current date";
+        }
+
+        if (!formData.startTime) {
+            return "Please select a start time";
+        }
+
+        if (!formData.village.trim()) {
+            return "Please enter your village";
+        }
+
+        if (!formData.taluka.trim()) {
+            return "Please enter your taluka";
+        }
+
+        if (!formData.district.trim()) {
+            return "Please enter your district";
+        }
+
+        return null;
+    };
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError("");
 
-        try {
-            await axios.put(
-                `http://localhost:5000/api/jobs/${id}`,
-                {
-                    title: formData.title,
-                    description: formData.description,
-                    workType: formData.workType,
-                    numberOfWorkers: Number(formData.numberOfWorkers),
-                    paymentPerWorker: Number(formData.paymentPerWorker),
-                    workDate: formData.workDate,
-                    startTime: formData.startTime,
-                    location: {
-                        village: formData.village,
-                        taluka: formData.taluka,
-                        district: formData.district
-                    }
-                },
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
-            );
+        const validationError = validateForm();
 
-            alert("Job updated successfully!");
+        if (validationError) {
+            setError(validationError);
+            return;
+        }
+
+        setSaving(true);
+
+        try {
+            await api.put(`/jobs/${id}`, {
+                title: formData.title.trim(),
+                description: formData.description.trim(),
+                workType: formData.workType.trim(),
+                numberOfWorkers: Number(formData.numberOfWorkers),
+                paymentPerWorker: Number(formData.paymentPerWorker),
+                workDate: formData.workDate,
+                startTime: formData.startTime,
+                location: {
+                    village: formData.village.trim(),
+                    taluka: formData.taluka.trim(),
+                    district: formData.district.trim()
+                }
+            });
+
+            showToast("Job updated successfully!", "success");
             navigate(`/farmer/jobs/${id}`);
 
         } catch (err) {
             setError(
                 err.response?.data?.message ||
+                err.message ||
                 "Unable to update job."
             );
+        } finally {
+            setSaving(false);
         }
     };
 
@@ -153,7 +216,8 @@ function EditJob() {
                     <input
                         type="number"
                         name="numberOfWorkers"
-                        min={1}
+                        min="1"
+                        step="1"
                         value={formData.numberOfWorkers}
                         onChange={handleChange}
                         required
@@ -163,7 +227,8 @@ function EditJob() {
                     <input
                         type="number"
                         name="paymentPerWorker"
-                        min={1}
+                        min="0.01"
+                        step="any"
                         value={formData.paymentPerWorker}
                         onChange={handleChange}
                         required
@@ -173,6 +238,7 @@ function EditJob() {
                     <input
                         type="date"
                         name="workDate"
+                        min={minDate}
                         value={formData.workDate}
                         onChange={handleChange}
                         required
@@ -180,7 +246,7 @@ function EditJob() {
 
                     <label>Start Time</label>
                     <input
-                        type="text"
+                        type="time"
                         name="startTime"
                         value={formData.startTime}
                         onChange={handleChange}
@@ -217,14 +283,15 @@ function EditJob() {
                     />
 
                     <div className="edit-job-buttons">
-                        <button type="submit">
-                            Save Changes
+                        <button type="submit" disabled={saving}>
+                            {saving ? "Saving Changes..." : "Save Changes"}
                         </button>
 
                         <button
                             type="button"
                             className="cancel-edit-button"
                             onClick={() => navigate(`/farmer/jobs/${id}`)}
+                            disabled={saving}
                         >
                             Cancel
                         </button>

@@ -8,6 +8,7 @@ import { useState } from "react";
 import { BrowserRouter, Routes, Route, Link, useNavigate } from "react-router-dom";
 import Register from "./pages/Register";
 import "./App.css";
+import { ToastProvider } from "./context/ToastContext";
 
 function Home() {
     const [language, setLanguage] = useState("en");
@@ -204,16 +205,18 @@ function Home() {
 function App() {
     return (
         <BrowserRouter>
-            <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/register" element={<Register />} />
-                <Route path="/login" element={<Login />} />
-                <Route path="/dashboard" element={<FarmerDashboard />} />
-                <Route path="/farmer/create-job" element={<CreateJob />} />
-                <Route path="/farmer/jobs/:id" element={<JobDetails />} />
-                <Route path="/farmer/jobs/:id/edit" element={<EditJob />} />
-                <Route path="/labourer/dashboard" element={<LabourerDashboard />} />
-            </Routes>
+            <ToastProvider>
+                <Routes>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/register" element={<Register />} />
+                    <Route path="/login" element={<Login />} />
+                    <Route path="/dashboard" element={<FarmerDashboard />} />
+                    <Route path="/farmer/create-job" element={<CreateJob />} />
+                    <Route path="/farmer/jobs/:id" element={<JobDetails />} />
+                    <Route path="/farmer/jobs/:id/edit" element={<EditJob />} />
+                    <Route path="/labourer/dashboard" element={<LabourerDashboard />} />
+                </Routes>
+            </ToastProvider>
         </BrowserRouter>
     );
 }

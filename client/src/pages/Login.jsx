@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import axios from "axios";
+import { api } from "../api/axiosInstance";
 import "./Login.css";
 
 function Login() {
@@ -21,16 +21,40 @@ function Login() {
         });
     };
 
+    const validateForm = () => {
+        if (!formData.email.trim()) {
+            return "Please enter your email address";
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+            return "Please enter a valid email address";
+        }
+
+        if (!formData.password.trim()) {
+            return "Please enter your password";
+        }
+
+        return null;
+    };
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError("");
+
+        const validationError = validateForm();
+
+        if (validationError) {
+            setError(validationError);
+            return;
+        }
+
         setLoading(true);
 
         try {
-            const response = await axios.post(
-                "http://localhost:5000/api/auth/login",
-                formData
-            );
+            const response = await api.post("/auth/login", {
+                email: formData.email.trim(),
+                password: formData.password
+            });
 
             localStorage.setItem("token", response.data.token);
             localStorage.setItem("user", JSON.stringify(response.data.user));
